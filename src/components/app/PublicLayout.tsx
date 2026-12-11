@@ -19,7 +19,7 @@ export function PublicHeader() {
         <Link to="/" aria-label="ScholarSmart home"><Logo /></Link>
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.label} to={l.to} hash={"hash" in l ? l.hash : undefined} className="text-muted-foreground hover:text-foreground">{l.label}</Link>
+            <Link key={l.label} to={l.to} {...("hash" in l ? { hash: l.hash } : {})} className="text-muted-foreground hover:text-foreground">{l.label}</Link>
           ))}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
@@ -39,7 +39,7 @@ export function PublicHeader() {
       {open && (
         <div className="space-y-2 border-t px-4 py-4 md:hidden">
           {links.map((l) => (
-            <Link key={l.label} to={l.to} hash={"hash" in l ? l.hash : undefined} onClick={() => setOpen(false)} className="block py-1 font-medium">{l.label}</Link>
+            <Link key={l.label} to={l.to} {...("hash" in l ? { hash: l.hash } : {})} onClick={() => setOpen(false)} className="block py-1 font-medium">{l.label}</Link>
           ))}
           <div className="flex gap-2 pt-2">
             {user ? <Button className="flex-1" asChild><Link to="/dashboard">My dashboard</Link></Button> : (
