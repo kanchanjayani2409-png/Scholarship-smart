@@ -15,7 +15,10 @@ export const Route = createFileRoute("/reset-password")({
       { title: "Set a new password – ScholarSmart" },
       { name: "description", content: "Choose a new password for your ScholarSmart account." },
       { property: "og:title", content: "Set a new password – ScholarSmart" },
-      { property: "og:description", content: "Choose a new password for your ScholarSmart account." },
+      {
+        property: "og:description",
+        content: "Choose a new password for your ScholarSmart account.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -47,10 +50,34 @@ function ResetPassword() {
         <Logo />
         <h1 className="mt-4 text-2xl font-bold">Set a new password</h1>
         <form onSubmit={submit} className="mt-6 space-y-4">
-          <div className="space-y-2"><Label htmlFor="pw">New password</Label><Input id="pw" type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" /></div>
-          <div className="space-y-2"><Label htmlFor="pw2">Confirm password</Label><Input id="pw2" type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" /></div>
-          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-          <Button type="submit" className="w-full" disabled={busy}>{busy && <Loader2 className="animate-spin" />}Update password</Button>
+          <div className="space-y-2">
+            <Label htmlFor="pw">New password</Label>
+            <Input
+              id="pw"
+              type="password"
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+              autoComplete="new-password"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="pw2">Confirm password</Label>
+            <Input
+              id="pw2"
+              type="password"
+              value={pw2}
+              onChange={(e) => setPw2(e.target.value)}
+              autoComplete="new-password"
+            />
+          </div>
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <Button type="submit" className="w-full" disabled={busy}>
+            {busy && <Loader2 className="animate-spin" />}Update password
+          </Button>
         </form>
       </Card>
     </div>

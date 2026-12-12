@@ -84,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ScholarSmart – AI-Driven Smart Scholarship Portal" },
-      { name: "description", content: "Discover scholarships, check eligibility, get AI-powered recommendations and track applications." },
+      {
+        name: "description",
+        content:
+          "Discover scholarships, check eligibility, get AI-powered recommendations and track applications.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "ScholarSmart – AI-Driven Smart Scholarship Portal" },
-      { property: "og:description", content: "Discover scholarships, check eligibility, get AI-powered recommendations and track applications." },
+      {
+        property: "og:description",
+        content:
+          "Discover scholarships, check eligibility, get AI-powered recommendations and track applications.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -99,7 +107,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

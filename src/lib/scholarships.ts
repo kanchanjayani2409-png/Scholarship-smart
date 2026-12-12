@@ -9,7 +9,10 @@ export const scholarshipsQuery = () =>
   queryOptions({
     queryKey: ["scholarships"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("scholarships").select("*").order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("scholarships")
+        .select("*")
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -19,7 +22,11 @@ export const scholarshipQuery = (id: string) =>
   queryOptions({
     queryKey: ["scholarship", id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("scholarships").select("*").eq("id", id).maybeSingle();
+      const { data, error } = await supabase
+        .from("scholarships")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -29,7 +36,11 @@ export const profileQuery = (userId: string) =>
   queryOptions({
     queryKey: ["profile", userId],
     queryFn: async () => {
-      const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", userId)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },
